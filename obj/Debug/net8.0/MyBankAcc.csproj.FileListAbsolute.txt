@@ -1,0 +1,14 @@
+/home/finndanger/MyBankAcc/bin/Debug/net8.0/MyBankAcc
+/home/finndanger/MyBankAcc/bin/Debug/net8.0/MyBankAcc.deps.json
+/home/finndanger/MyBankAcc/bin/Debug/net8.0/MyBankAcc.runtimeconfig.json
+/home/finndanger/MyBankAcc/bin/Debug/net8.0/MyBankAcc.dll
+/home/finndanger/MyBankAcc/bin/Debug/net8.0/MyBankAcc.pdb
+/home/finndanger/MyBankAcc/obj/Debug/net8.0/MyBankAcc.GeneratedMSBuildEditorConfig.editorconfig
+/home/finndanger/MyBankAcc/obj/Debug/net8.0/MyBankAcc.AssemblyInfoInputs.cache
+/home/finndanger/MyBankAcc/obj/Debug/net8.0/MyBankAcc.AssemblyInfo.cs
+/home/finndanger/MyBankAcc/obj/Debug/net8.0/MyBankAcc.csproj.CoreCompileInputs.cache
+/home/finndanger/MyBankAcc/obj/Debug/net8.0/MyBankAcc.dll
+/home/finndanger/MyBankAcc/obj/Debug/net8.0/refint/MyBankAcc.dll
+/home/finndanger/MyBankAcc/obj/Debug/net8.0/MyBankAcc.pdb
+/home/finndanger/MyBankAcc/obj/Debug/net8.0/MyBankAcc.genruntimeconfig.cache
+/home/finndanger/MyBankAcc/obj/Debug/net8.0/ref/MyBankAcc.dll
