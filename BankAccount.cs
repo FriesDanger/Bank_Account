@@ -1,26 +1,41 @@
+using System;
 class BankAccount
 {
-    static void Main(string[] args)
-    {    
-        System.Console.WriteLine("Hello World");
-    }
+    Data data;
     public void Transaction()
     {
-        string type = Console.ReadLine();
-        switch (type)
+        int type = 1;
+        while(type != 0)
         {
-            case "deposit":
-            break;
-            case "widthdraw":
-            break;
-            case "create account":
-            break;
-            case "close account":
-            break;
-            case "transfer":
-            break;
-            default:
-            break;
+            System.Console.WriteLine("Enter number:");
+            type = Int32.Parse(Console.ReadLine());
+            switch (type)
+            {
+                case 1:
+                System.Console.WriteLine("deposit");
+                break;
+                case 2:
+                System.Console.WriteLine("Enter your id to verify:");
+                int data_id = Int32.Parse(Console.ReadLine());
+                Widthraw(data_id);
+                System.Console.WriteLine("widthdraw");
+                break;
+                case 3:
+                CreateAccount();
+                break;
+                case 4:
+                System.Console.WriteLine("close account");
+                break;
+                case 5:
+                System.Console.WriteLine("loan money");
+                break;
+                case 6:
+                System.Console.WriteLine("transfer");
+                break;
+                default:
+                System.Console.WriteLine("You have not enter valid option. Please try again.");
+                break;
+            }
         }
     }
     int limit = 0;
@@ -30,34 +45,65 @@ class BankAccount
     /// <param name="amount"></param>
     /// <param name="type"></param>
     /// <returns></returns>
-    public void CreateAccount(int amount, string type)
+    public void CreateAccount()
     {
-        Console.ReadLine();
-        string Acctype = type;
-
-        if(amount <= 0)
+        System.Console.WriteLine("Enter debit or credit: ");
+        string Acctype = Console.ReadLine();
+        System.Console.Write("Enter your name");
+        string name = Console.ReadLine();
+        Random random = new Random();
+        int ids = random.Next(1000000,9999999);
+        System.Console.WriteLine("Enter the amount of money you wish");
+        int amount = Int32.Parse(Console.ReadLine());
+        try
         {
-            System.Console.WriteLine("YOu can't create account with negative number");
+            data = new Data(name, ids, 0, Acctype);    
+            System.Console.WriteLine(data.Name);
+            System.Console.WriteLine(data.Id);
+            System.Console.WriteLine(data.Amount);
+            System.Console.WriteLine(data.Type);
+            if(Acctype == "debit")
+            {
+                System.Console.WriteLine("begin to create a debit acc");
+                Deposit(name, amount, ids);
+                return;
+            }
+            else if(Acctype == "credit")
+            {
+                //int creditScore = 750;
+                data.Amount -= 1000;
+                System.Console.WriteLine("begin to deposit money to credit acc");
+                Deposit(name, amount, ids);
+            }
         }
-        //check the file type
-        if(Acctype == "debit")
+        catch (NotFiniteNumberException ex)
         {
-            limit = 1;
-            Deposit(amount);
-            
-        }else if(Acctype == "credit")
-        {
-            int creditScore = 750;
-            limit = 1000;
+            System.Console.WriteLine(ex);
+            Console.WriteLine("You must enter a positive number");
         }
+        
     }
     /// <summary>
     /// Add transaction amount in debit
     /// </summary>
     /// <returns></returns>
-    public int Deposit(int amount)
+    public int Deposit(string name, int amount, int id)
     {
-        return 0;
+        //How to locally create a list and store id 
+        //will change this and add object later
+        int currentAmount = 0;
+        if(data.Type == "debit" && data.Id == id)
+        {
+           data.Amount += amount;   
+           System.Console.WriteLine("You have sucessfully deposit from " + data.Name + " with " + data.Amount);
+        }
+        else if (data.Type == "credit" && data.Id == id)
+        {
+            data.Amount += amount;   
+            System.Console.WriteLine("You have sucessfully deposit from " + data.Name + " with " + data.Amount);
+            //creditScore ++;
+        }
+        return currentAmount;
     }   
 
     /// <summary>
@@ -74,11 +120,19 @@ class BankAccount
         }
         return limit;
     }   
-    public int Widthraw(int id, int amount)
+    public int Widthraw(int id)
     {
-        //if (!id)
+        System.Console.WriteLine("Enter the amount you want to withdraw");
+        int amount_withdraw = Int32.Parse(Console.ReadLine());
+        if (data.Id != id)
         {
             System.Console.WriteLine("Id does not found in our current system");
+            return 0;
+        }
+        else
+        {
+            data.Amount -= amount_withdraw;
+            System.Console.WriteLine("Your current money: " + data.Amount);
         }
         return 0;
     }
