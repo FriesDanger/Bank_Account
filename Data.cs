@@ -69,12 +69,4 @@ class Data
         Id = id;
         Type = type;
     }
-    private int debitCard;
-    private int creditCard;
-    public int DebitCard{
-        get;set;
-    }
-    public int CreditCard{
-        get;set;
-    }
 }

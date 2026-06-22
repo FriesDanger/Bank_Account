@@ -7,12 +7,16 @@ class BankAccount
         int type = 1;
         while(type != 0)
         {
-            System.Console.WriteLine("Enter number:");
+            System.Console.WriteLine("Enter number options or hit 0 to quit:");
             type = Int32.Parse(Console.ReadLine());
             switch (type)
             {
                 case 1:
                 System.Console.WriteLine("deposit");
+                System.Console.WriteLine("Please enter your name");
+                string name = Console.ReadLine();
+                System.Console.WriteLine("Please enter your id");
+                int id = Int32.Parse(Console.ReadLine());
                 break;
                 case 2:
                 System.Console.WriteLine("Enter your id to verify:");
@@ -99,8 +103,11 @@ class BankAccount
         }
         else if (data.Type == "credit" && data.Id == id)
         {
+            System.Console.WriteLine("You have sucessfully deposit from " + data.Name + " with " + amount);
+
             data.Amount += amount;   
-            System.Console.WriteLine("You have sucessfully deposit from " + data.Name + " with " + data.Amount);
+
+            System.Console.WriteLine("Your current balance" + data.Amount);
             //creditScore ++;
         }
         return currentAmount;
@@ -136,4 +143,42 @@ class BankAccount
         }
         return 0;
     }
+    public void Ask_user()
+    {
+        string name = Console.ReadLine();
+        int amount = Int32.Parse(Console.ReadLine());
+        int id = Int32.Parse(Console.ReadLine());
+    }
+
 }
+    /*Deposit(){
+        string name = Ask_user();
+        int amount = IntToString.(Ask_user());
+        int id = Ask_user();
+    }
+
+    public string[] CheckSystem(){
+        string name = Console.ReadLine();
+        int id = Int32.Parse(Console.ReadLine());
+        string amount = Console.ReadLine();
+        data = file_name.read();
+        if(data.Name == name && data.Id == id){
+            console.WriteLine("Valid User");
+        }
+        string[] data = new string[2];
+        data.Push(name);
+        data.Push(id);
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+    */

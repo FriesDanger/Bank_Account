@@ -12,3 +12,6 @@
 /home/finndanger/MyBankAcc/obj/Debug/net8.0/MyBankAcc.pdb
 /home/finndanger/MyBankAcc/obj/Debug/net8.0/MyBankAcc.genruntimeconfig.cache
 /home/finndanger/MyBankAcc/obj/Debug/net8.0/ref/MyBankAcc.dll
+/home/finndanger/MyBankAcc/bin/Debug/net8.0/Newtonsoft.Json.dll
+/home/finndanger/MyBankAcc/obj/Debug/net8.0/MyBankAcc.csproj.AssemblyReference.cache
+/home/finndanger/MyBankAcc/obj/Debug/net8.0/MyBankAcc.csproj.CopyComplete

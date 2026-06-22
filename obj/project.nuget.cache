@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "fx/rOrQ78QgP4uUib8/kp2I6Jc7h50PVhb97ymJdSAX14/xj14EYkd50O3f7SHX2tK/GNECRwr82Q+RiqeNuSQ==",
+  "dgSpecHash": "C5gFNnLGGi22KcwJnjSKdaWyf2kR+bTS693UT3mHA9zPG7O15aut6br4DghJU1Dap2aS2d+vclvoTIY8q9qgEQ==",
   "success": true,
   "projectFilePath": "/home/finndanger/MyBankAcc/MyBankAcc.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "/home/finndanger/.nuget/packages/newtonsoft.json/13.0.4/newtonsoft.json.13.0.4.nupkg.sha512"
+  ],
   "logs": []
 }
