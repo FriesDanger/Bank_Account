@@ -14,24 +14,30 @@ class BankAccount
                 case 1:
                 System.Console.WriteLine("deposit");
                 System.Console.WriteLine("Please enter your name");
-                string name = Console.ReadLine();
+                string name3 = Console.ReadLine();
                 System.Console.WriteLine("Please enter your id");
                 int id = Int32.Parse(Console.ReadLine());
+                System.Console.WriteLine("Enter the amount you want to deposit");
+                int amount = Int32.Parse(Console.ReadLine());
+                if (name3 == data.Name && id == data.Id)
+                    {
+                        data.Amount += amount;
+                    }
+                System.Console.WriteLine("Your total amount " + data.Amount);
                 break;
                 case 2:
-                System.Console.WriteLine("Enter your id to verify:");
-                int data_id = Int32.Parse(Console.ReadLine());
-                Widthraw(data_id);
-                System.Console.WriteLine("widthdraw");
+                Widthraw();
                 break;
                 case 3:
                 CreateAccount();
                 break;
                 case 4:
-                System.Console.WriteLine("close account");
+                Close_Account();
+                System.Console.WriteLine("your account is closed");
                 break;
                 case 5:
-                System.Console.WriteLine("loan money");
+                Loan();
+                System.Console.WriteLine("money is loaned");
                 break;
                 case 6:
                 System.Console.WriteLine("transfer");
@@ -127,8 +133,10 @@ class BankAccount
         }
         return limit;
     }   
-    public int Widthraw(int id)
+    public int Widthraw()
     {
+        System.Console.WriteLine("Please enter your id");
+        int id = Int32.Parse(Console.ReadLine());
         System.Console.WriteLine("Enter the amount you want to withdraw");
         int amount_withdraw = Int32.Parse(Console.ReadLine());
         if (data.Id != id)
@@ -150,6 +158,31 @@ class BankAccount
         int id = Int32.Parse(Console.ReadLine());
     }
 
+    public void Close_Account()
+    {
+        System.Console.WriteLine("Please enter your name");
+        string name = Console.ReadLine();
+        System.Console.WriteLine("Please enter your id");
+        int id = Int32.Parse(Console.ReadLine());
+        if(name == data.Name && id == data.Id)
+        {
+            data.Name = "";
+            data.Id = 0;
+            data.Amount = 0;
+        }
+        System.Console.WriteLine("Your name is " + data.Name + " and your id is" + data.Id);
+    }
+    public double Loan()
+    {
+        double interest_rate = .03;
+        System.Console.WriteLine("amount you want to get");
+        int amount = Int32.Parse(Console.ReadLine());
+        int year = 3;
+        int result = 1 * year;
+        double total = amount * Math.Pow(1 + interest_rate/1, result);
+        System.Console.WriteLine($"The amount you have to pay in {year} is " + total);
+        return total;
+    }
 }
     /*Deposit(){
         string name = Ask_user();

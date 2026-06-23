@@ -1,5 +1,5 @@
 using System;
-class Data
+public class Data
 {
     BankAccount bankAccount = new BankAccount();
     private int amount;
@@ -69,4 +69,8 @@ class Data
         Id = id;
         Type = type;
     }
+}
+class DataList
+{
+    private List<Data> data_list = new List<Data>();
 }
