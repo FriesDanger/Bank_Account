@@ -1,4 +1,5 @@
 using System;
+using Newtonsoft.Json;
 class BankAccount
 {
     Data data;
@@ -40,7 +41,9 @@ class BankAccount
                 System.Console.WriteLine("money is loaned");
                 break;
                 case 6:
-                System.Console.WriteLine("transfer");
+                System.Console.WriteLine("Begin transfer");
+                Transfer();
+                System.Console.WriteLine("your account has been transfered sucessfully");
                 break;
                 default:
                 System.Console.WriteLine("You have not enter valid option. Please try again.");
@@ -182,6 +185,37 @@ class BankAccount
         double total = amount * Math.Pow(1 + interest_rate/1, result);
         System.Console.WriteLine($"The amount you have to pay in {year} is " + total);
         return total;
+    }
+    public void Transfer()
+    {
+        string path = "/home/finndanger/MyBankAcc/";
+        System.Console.WriteLine("Please enter your name");
+        string name_321 = Console.ReadLine();
+        System.Console.WriteLine("Please enter the transfer amount");
+        int amount = Int32.Parse(Console.ReadLine());
+        System.Console.WriteLine("Please enter transfer account");
+        string guest = Console.ReadLine();
+
+        string contents = System.IO.File.ReadAllText($@"{path}" + "output.json");
+
+        dynamic new_data = JsonConvert.DeserializeObject<Data[]>(contents);
+
+        foreach(var item in new_data)
+        {
+            System.Console.WriteLine($"{item.Name} + {item.Amount} + {item.Id} + {item.Type}");
+            if(item.Name == name_321)
+            {
+                item.Amount -= amount;
+            }
+            if(item.Name == guest)
+            {
+                item.Amount += amount;
+            }
+            System.Console.WriteLine($"{item.Name} + {item.Amount} + {item.Id}");
+        }
+
+        string output = Newtonsoft.Json.JsonConvert.SerializeObject(new_data, Newtonsoft.Json.Formatting.Indented);
+        File.WriteAllText($@"{path}" + "output.json", output);
     }
 }
     /*Deposit(){
