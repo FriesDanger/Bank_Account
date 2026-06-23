@@ -7,47 +7,52 @@ class BankAccount
     {
         int type = 1;
         while(type != 0)
-        {
+        {                
+            System.Console.WriteLine("To choose your option below. press 1-6: \n 1 is for deposit \n 2 is for withdraw \n 3 is for create account \n 4 is for delete account \n 5 is get a loan \n 6 transfer money");
             System.Console.WriteLine("Enter number options or hit 0 to quit:");
             type = Int32.Parse(Console.ReadLine());
-            switch (type)
+            try
             {
-                case 1:
-                System.Console.WriteLine("deposit");
-                System.Console.WriteLine("Please enter your name");
-                string name3 = Console.ReadLine();
-                System.Console.WriteLine("Please enter your id");
-                int id = Int32.Parse(Console.ReadLine());
-                System.Console.WriteLine("Enter the amount you want to deposit");
-                int amount = Int32.Parse(Console.ReadLine());
-                if (name3 == data.Name && id == data.Id)
-                    {
-                        data.Amount += amount;
-                    }
-                System.Console.WriteLine("Your total amount " + data.Amount);
-                break;
-                case 2:
-                Widthraw();
-                break;
-                case 3:
-                CreateAccount();
-                break;
-                case 4:
-                Close_Account();
-                System.Console.WriteLine("your account is closed");
-                break;
-                case 5:
-                Loan();
-                System.Console.WriteLine("money is loaned");
-                break;
-                case 6:
-                System.Console.WriteLine("Begin transfer");
-                Transfer();
-                System.Console.WriteLine("your account has been transfered sucessfully");
-                break;
-                default:
-                System.Console.WriteLine("You have not enter valid option. Please try again.");
-                break;
+                switch (type)
+                {
+                    case 1:
+                    System.Console.WriteLine("deposit");
+                    string name = Ask_user_name();
+                    int id = Ask_user_id();
+                    int amount = Ask_user_amount();
+                    if (name == data.Name && id == data.Id)
+                        {
+                            data.Amount += amount;
+                        }
+                    System.Console.WriteLine("Your total amount " + data.Amount);
+                    break;
+                    case 2:
+                    Widthraw();
+                    break;
+                    case 3:
+                    CreateAccount();
+                    break;
+                    case 4:
+                    Close_Account();
+                    System.Console.WriteLine("your account is closed");
+                    break;
+                    case 5:
+                    Loan();
+                    System.Console.WriteLine("money is loaned");
+                    break;
+                    case 6:
+                    System.Console.WriteLine("Begin transfer");
+                    Transfer();
+                    System.Console.WriteLine("your account has been transfered sucessfully");
+                    break;
+                    default:
+                    System.Console.WriteLine("Thank you for your time. See you soon");
+                    break;
+                }
+            }
+            catch(FormatException ex)
+            {
+                System.Console.WriteLine("You must type a number");
             }
         }
     }
@@ -62,12 +67,10 @@ class BankAccount
     {
         System.Console.WriteLine("Enter debit or credit: ");
         string Acctype = Console.ReadLine();
-        System.Console.Write("Enter your name");
-        string name = Console.ReadLine();
+        string name = Ask_user_name();
         Random random = new Random();
         int ids = random.Next(1000000,9999999);
-        System.Console.WriteLine("Enter the amount of money you wish");
-        int amount = Int32.Parse(Console.ReadLine());
+        int amount = Ask_user_amount();
         try
         {
             data = new Data(name, ids, 0, Acctype);    
@@ -138,10 +141,8 @@ class BankAccount
     }   
     public int Widthraw()
     {
-        System.Console.WriteLine("Please enter your id");
-        int id = Int32.Parse(Console.ReadLine());
-        System.Console.WriteLine("Enter the amount you want to withdraw");
-        int amount_withdraw = Int32.Parse(Console.ReadLine());
+        int id = Ask_user_id();
+        int amount_withdraw = Ask_user_amount();
         if (data.Id != id)
         {
             System.Console.WriteLine("Id does not found in our current system");
@@ -154,19 +155,30 @@ class BankAccount
         }
         return 0;
     }
-    public void Ask_user()
-    {
-        string name = Console.ReadLine();
-        int amount = Int32.Parse(Console.ReadLine());
-        int id = Int32.Parse(Console.ReadLine());
-    }
-
-    public void Close_Account()
+    public string Ask_user_name()
     {
         System.Console.WriteLine("Please enter your name");
         string name = Console.ReadLine();
+        return name;
+    }
+    public int Ask_user_amount()
+    {
+        System.Console.WriteLine("Enter the amount you want to withdraw");
+        int amount_withdraw = Int32.Parse(Console.ReadLine());
+        return amount_withdraw;
+    }
+    public int Ask_user_id()
+    {
         System.Console.WriteLine("Please enter your id");
         int id = Int32.Parse(Console.ReadLine());
+        return id;
+    }
+
+
+    public void Close_Account()
+    {
+        string name = Ask_user_name();
+        int id = Ask_user_id();
         if(name == data.Name && id == data.Id)
         {
             data.Name = "";
@@ -178,8 +190,7 @@ class BankAccount
     public double Loan()
     {
         double interest_rate = .03;
-        System.Console.WriteLine("amount you want to get");
-        int amount = Int32.Parse(Console.ReadLine());
+        int amount = Ask_user_amount();
         int year = 3;
         int result = 1 * year;
         double total = amount * Math.Pow(1 + interest_rate/1, result);
@@ -189,63 +200,57 @@ class BankAccount
     public void Transfer()
     {
         string path = "/home/finndanger/MyBankAcc/";
-        System.Console.WriteLine("Please enter your name");
-        string name_321 = Console.ReadLine();
-        System.Console.WriteLine("Please enter the transfer amount");
-        int amount = Int32.Parse(Console.ReadLine());
+        string user_name = Ask_user_name();
+        int amount = Ask_user_amount();
         System.Console.WriteLine("Please enter transfer account");
         string guest = Console.ReadLine();
 
         string contents = System.IO.File.ReadAllText($@"{path}" + "output.json");
 
         dynamic new_data = JsonConvert.DeserializeObject<Data[]>(contents);
-
+        bool name = false;
+        bool guest_name = false;
         foreach(var item in new_data)
         {
-            System.Console.WriteLine($"{item.Name} + {item.Amount} + {item.Id} + {item.Type}");
-            if(item.Name == name_321)
+            if (user_name == item.Name)
             {
-                item.Amount -= amount;
+                name = true;
             }
-            if(item.Name == guest)
+            else if(guest == item.Name)
             {
-                item.Amount += amount;
+                guest_name = true;
             }
-            System.Console.WriteLine($"{item.Name} + {item.Amount} + {item.Id}");
+        }
+        foreach(var item in new_data)
+        {
+            
+            try
+            {
+                if(!name || !guest_name)
+                {
+                    System.Console.WriteLine("One of the name is not exist");
+                    break;
+                }
+                System.Console.WriteLine($"{item.Name} + {item.Amount} + {item.Id} + {item.Type}");
+                if(item.Name == user_name)
+                {
+                    item.Amount -= amount;
+                }
+                if(item.Name == guest)
+                {
+                    item.Amount += amount;
+                }
+                System.Console.WriteLine($"{item.Name} + {item.Amount} + {item.Id} + {item.Type}");
+            } catch(NullReferenceException ex)
+            {
+                System.Console.WriteLine("Oh no something is wrong");
+            
+                string output = Newtonsoft.Json.JsonConvert.SerializeObject(new_data, Newtonsoft.Json.Formatting.Indented);
+                File.WriteAllText($@"{path}" + "output.json", output);
+            }
         }
 
-        string output = Newtonsoft.Json.JsonConvert.SerializeObject(new_data, Newtonsoft.Json.Formatting.Indented);
-        File.WriteAllText($@"{path}" + "output.json", output);
+        string output_2 = Newtonsoft.Json.JsonConvert.SerializeObject(new_data, Newtonsoft.Json.Formatting.Indented);
+        File.WriteAllText($@"{path}" + "output.json", output_2);
     }
 }
-    /*Deposit(){
-        string name = Ask_user();
-        int amount = IntToString.(Ask_user());
-        int id = Ask_user();
-    }
-
-    public string[] CheckSystem(){
-        string name = Console.ReadLine();
-        int id = Int32.Parse(Console.ReadLine());
-        string amount = Console.ReadLine();
-        data = file_name.read();
-        if(data.Name == name && data.Id == id){
-            console.WriteLine("Valid User");
-        }
-        string[] data = new string[2];
-        data.Push(name);
-        data.Push(id);
-
-    }
-
-
-
-
-
-
-
-
-
-
-
-    */

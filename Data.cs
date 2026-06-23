@@ -11,14 +11,14 @@ public class Data
         }   
         set
         {
-            if(amount > 10000)
+            if(amount > 10000 && amount < 100000)
             {
-                bankAccount.Deposit(name, amount, id);
                 System.Console.WriteLine("We need to take some paper work");
+                amount = value; 
             }else if(amount > 100000)
             {
-                bankAccount.Deposit(name, amount, id);
                 System.Console.WriteLine("We need to let our manager know");
+                amount = value; 
             }
             else
             {   

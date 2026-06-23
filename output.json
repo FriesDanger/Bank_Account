@@ -1,18 +1,18 @@
 [
   {
-    "Amount": 1,
+    "Amount": 9844,
     "Name": "Babe",
     "Id": 90,
     "Type": "debit"
   },
   {
-    "Amount": 999231,
+    "Amount": 58,
     "Name": "Finn",
     "Id": 90232,
     "Type": "debit"
   },
   {
-    "Amount": 1125,
+    "Amount": 1238,
     "Name": "Free",
     "Id": 904231,
     "Type": "debit"

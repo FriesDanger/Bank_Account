@@ -6,13 +6,13 @@ using System.Xml.Serialization;
 using Newtonsoft.Json.Linq;
 
     Console.WriteLine("Hello, Bank users!");
-    System.Console.WriteLine("To choose your option below. press 1-6: \n 1 is for deposit \n 2 is for withdraw \n 3 is for create account \n 4 is for delete account \n 5 is get a loan");
 
 BankAccount bankAcc = new BankAccount();
 
 bankAcc.Transaction();
-//Data data = new Data("Babe",90,1,"debit");
-//System.Console.WriteLine(data.Name);
+Data data = new Data("Babe",90,1000000,"debit");
+data.Amount = 100000000;
+System.Console.WriteLine(data.Amount);
 
 //string path = "/home/finndanger/MyBankAcc/";
 //Ask banking options
