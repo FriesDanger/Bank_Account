@@ -14,7 +14,7 @@ Data data = new Data("Babe",90,1000000,"debit");
 data.Amount = 100000000;
 System.Console.WriteLine(data.Amount);
 
-//string path = "/home/finndanger/MyBankAcc/";
+//string path = "C:/path/...";
 //Ask banking options
 //string json = JsonConvert.SerializeObject(data);
 
@@ -40,7 +40,7 @@ dynamic new_data = JsonConvert.DeserializeObject<Data[]>(contents);
 
 foreach(var item in new_data)
 {
-    if(item.Name == "Finn")
+    if(item.Name == "nourishment")
     {
         item.Amount = 999231;
     }
